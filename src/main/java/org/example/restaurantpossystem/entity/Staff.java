@@ -19,7 +19,8 @@ public class Staff {
     @NotBlank
     @Column(unique = true,nullable = false)
     private String userName;
-    @NotNull
+    @NotBlank
+    @Column(nullable = false)
     private String passwordHash;
     @Enumerated(EnumType.STRING)
     private Role role;
