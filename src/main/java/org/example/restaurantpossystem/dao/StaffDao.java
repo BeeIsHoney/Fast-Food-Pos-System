@@ -10,6 +10,7 @@ public interface StaffDao extends JpaRepository<Staff,Long> {
 
     Optional<Staff> findByUserName(String name);
 
+
     Boolean existsByRole(Role role);
 
 

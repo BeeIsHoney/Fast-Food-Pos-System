@@ -13,6 +13,7 @@ public class AuthService {
 
     private final AuthenticationManager authenticationManager;
 
+
     //token က ဒီနေရာမှာ စစ်ဆေးဖို့ စောင့်နေတဲ့ username နဲ့ password ကို သယ်ပေးတဲ့ Spring object ပါ။
     // authenticate(token) အောင်မြင်ရင် staff ရဲ့ username နဲ့ role ပါတဲ့ Authentication ကို ပြန်ပေးတယ်။
     // Username သို့မဟုတ် password မှားရင် BadCredentialsException တက်မယ်။
