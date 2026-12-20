@@ -23,6 +23,8 @@ public class Staff {
     @Column(nullable = false)
     private String passwordHash;
     @Enumerated(EnumType.STRING)
+    @NotNull
+    @Column(nullable = false)
     private Role role;
 
     public Staff(String userName, Role role, String passwordHash) {
