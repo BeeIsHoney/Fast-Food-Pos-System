@@ -20,9 +20,29 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(AccessDeniedException .class)
-    public ResponseEntity<String> handleAccessDenied (StaffUserNameAlreadyExistsException e){
+    public ResponseEntity<String> handleAccessDenied (AccessDeniedException e){
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(e.getMessage());
     }
+
+    @ExceptionHandler(MenuItemsNotFoundException.class )
+    public ResponseEntity<String> handleMenuItemsNotFound (MenuItemsNotFoundException e){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
+    @ExceptionHandler(MenuItemsAlreadyExistsException.class )
+    public ResponseEntity<String> handleMenuItemsAlreadyExists (MenuItemsAlreadyExistsException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+
+    @ExceptionHandler(MenuCategoryAlreadyExists.class )
+    public ResponseEntity<String> handleMenuCategoryAlreadyExists (MenuCategoryAlreadyExists e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+    @ExceptionHandler(MenuCategoryAlreadyExists.class )
+    public ResponseEntity<String> handleMenuCategoryNotFound (MenuCategoryNotFoundException e){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
 
 
 

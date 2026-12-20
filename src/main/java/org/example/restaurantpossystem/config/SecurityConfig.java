@@ -24,6 +24,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET,"/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.POST,"/auth/login").permitAll()
                 .requestMatchers(HttpMethod.POST,"/staff").hasAnyRole("OWNER","MANAGER")
+                .requestMatchers(HttpMethod.POST,"/menu-items").hasAnyRole("OWNER","MANAGER")
+
                 .anyRequest().authenticated()
         );
 
