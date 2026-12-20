@@ -9,6 +9,7 @@ import org.example.restaurantpossystem.entity.Role;
 import org.example.restaurantpossystem.entity.Staff;
 import org.example.restaurantpossystem.exception.StaffNotFoundException;
 import org.example.restaurantpossystem.exception.StaffUserNameAlreadyExistsException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,20 +25,32 @@ public class StaffService {
     @Transactional
     public StaffResponse createManager(CreateStaffRequest staffRequest, Authentication authentication){
 
-        Optional<Staff> existStaff = staffDao.findByUserName(authentication.getName());
+        Staff creator = findByUserName(authentication.getName());
 
-        String userName = staffRequest.userName();
+        Role requestRole = staffRequest.role();
 
-        if(staffDao.findByUserName(userName).isPresent()){
-            throw new StaffUserNameAlreadyExistsException("Staff username was already exists.");
+        boolean allowed = switch (requestRole){
+            case CASHIER,KITCHEN -> creator.getRole() == Role.OWNER || creator.getRole() == Role.MANAGER;
+            case MANAGER -> creator.getRole() == Role.OWNER;
+            case OWNER -> false;
+        };
+
+        if(!allowed){
+            throw new AccessDeniedException("You cannot create staff with this role");
+        }
+        if (staffDao.findByUserName(staffRequest.userName()).isPresent()) {
+            throw new StaffUserNameAlreadyExistsException("Staff username already exists");
         }
 
         String passwordHash = passwordEncoder.encode(staffRequest.password());
 
-        Staff staff = new Staff(userName,staffRequest.role(),passwordHash);
 
-        Staff save = staffDao.save(staff);
+        Staff save = staffDao.save(new Staff(
+                staffRequest.userName(),
+                requestRole,
+                passwordHash
 
+        ));
         return new StaffResponse(
                 save.getId(),
                 save.getUserName(),
