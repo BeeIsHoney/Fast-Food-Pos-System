@@ -18,8 +18,8 @@ public class StaffUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        Staff staff = staffDao.findByUserName(username).orElseThrow(() -> new StaffNotFoundException("Can't find staff"));
-        return User.withUsername(username)
+        Staff staff = staffDao.findByUserName(username).orElseThrow(() -> new UsernameNotFoundException("Can't find staff"));
+        return User.withUsername(staff.getUserName())
                 .password(staff.getPasswordHash())
                 .roles(staff.getRole().name())
                 .build();
