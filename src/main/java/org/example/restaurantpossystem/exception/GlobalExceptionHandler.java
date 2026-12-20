@@ -11,6 +11,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(StaffNotFoundException.class)
     public ResponseEntity<String> handleStaffNotFound(StaffNotFoundException e){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-
     }
+
+    @ExceptionHandler(StaffUserNameAlreadyExistsException.class)
+    public ResponseEntity<String> handleStaffUserNameAlreadyExists(StaffUserNameAlreadyExistsException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+
+
+
 }

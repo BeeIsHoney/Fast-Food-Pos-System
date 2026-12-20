@@ -23,7 +23,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests( auth -> auth
                 .requestMatchers(HttpMethod.GET,"/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.POST,"/auth/login").permitAll()
-                .requestMatchers(HttpMethod.POST,"/staff").hasRole("OWNER")
+                .requestMatchers(HttpMethod.POST,"/staff").hasAnyRole("OWNER","MANAGER")
                 .anyRequest().authenticated()
         );
 

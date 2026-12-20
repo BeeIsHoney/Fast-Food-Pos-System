@@ -7,10 +7,13 @@ import org.example.restaurantpossystem.dto.CreateStaffRequest;
 import org.example.restaurantpossystem.dto.StaffResponse;
 import org.example.restaurantpossystem.entity.Role;
 import org.example.restaurantpossystem.entity.Staff;
+import org.example.restaurantpossystem.exception.StaffNotFoundException;
 import org.example.restaurantpossystem.exception.StaffUserNameAlreadyExistsException;
-import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -19,7 +22,9 @@ public class StaffService {
     private final StaffDao staffDao;
     private final PasswordEncoder passwordEncoder;
     @Transactional
-    public StaffResponse createManager(CreateStaffRequest staffRequest){
+    public StaffResponse createManager(CreateStaffRequest staffRequest, Authentication authentication){
+
+        Optional<Staff> existStaff = staffDao.findByUserName(authentication.getName());
 
         String userName = staffRequest.userName();
 
@@ -29,13 +34,19 @@ public class StaffService {
 
         String passwordHash = passwordEncoder.encode(staffRequest.password());
 
-        Staff staff = new Staff(userName,Role.MANAGER,passwordHash);
+        Staff staff = new Staff(userName,staffRequest.role(),passwordHash);
+
+        Staff save = staffDao.save(staff);
 
         return new StaffResponse(
-                staff.getId(),
-                staff.getUserName(),
-                staff.getRole()
+                save.getId(),
+                save.getUserName(),
+                save.getRole()
         );
+    }
+
+    public Staff findByUserName(String name){
+        return  staffDao.findByUserName(name).orElseThrow( () -> new StaffNotFoundException("Staff not found"));
     }
 
 }
