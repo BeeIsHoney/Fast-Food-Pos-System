@@ -15,6 +15,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +25,7 @@ public class MenuItemsService {
     private final MenuItemsDao menuItemsDao;
     private final StaffService staffService;
     private final MenuCategoryService menuCategoryService;
+
     public MenuItemResponse createMenuItems(CreateMenuItemRequest request, Authentication authentication){
 
         Staff creator = staffService.findByUserName(authentication.getName());
@@ -35,9 +38,7 @@ public class MenuItemsService {
         if (menuItemsDao.existsByName(request.name())) {
             throw new MenuItemsAlreadyExistsException("Menu item already exists");
         }
-
         MenuCategory category = menuCategoryService.findByName(request.menuCategory());
-
         MenuItems menuItems = new MenuItems(
                 request.name(),
                 request.price(),
@@ -49,8 +50,28 @@ public class MenuItemsService {
                 save.getId(),
                 save.getName(),
                 save.getPrice(),
-                save.getIsAvailable()
+                save.getIsAvailable(),
+                save.getCategory().getName()
         );
+    }
+
+
+    public List<MenuItemResponse> findAll(){
+        List<MenuItems> menuItems = menuItemsDao.findAll();
+        List<MenuItemResponse> menuItemResponses = new ArrayList<>();
+
+        for(MenuItems m : menuItems){
+            MenuItemResponse response = new MenuItemResponse(
+                    m.getId(),
+                    m.getName(),
+                    m.getPrice(),
+                    m.getIsAvailable(),
+                    m.getCategory().getName()
+            );
+            menuItemResponses.add(response);
+        }
+
+        return menuItemResponses;
     }
 
     public MenuItems findByName(String name){

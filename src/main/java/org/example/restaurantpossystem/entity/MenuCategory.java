@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -18,6 +21,9 @@ public class MenuCategory {
     @NotBlank
     @Column(nullable = false,unique = true)
     private String name;
+
+    @OneToMany(mappedBy = "category",cascade = CascadeType.ALL)
+    private List<MenuItems> menuItems = new ArrayList<>();
 
     public MenuCategory(String name) {
         this.name = name;
