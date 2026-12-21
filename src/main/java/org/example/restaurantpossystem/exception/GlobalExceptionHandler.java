@@ -38,7 +38,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleMenuCategoryAlreadyExists (MenuCategoryAlreadyExists e){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
     }
-    @ExceptionHandler(MenuCategoryAlreadyExists.class )
+    @ExceptionHandler(MenuCategoryNotFoundException.class )
     public ResponseEntity<String> handleMenuCategoryNotFound (MenuCategoryNotFoundException e){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
     }

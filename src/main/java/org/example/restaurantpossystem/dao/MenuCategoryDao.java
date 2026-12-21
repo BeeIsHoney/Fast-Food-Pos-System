@@ -8,4 +8,6 @@ import java.util.Optional;
 public interface MenuCategoryDao extends JpaRepository<MenuCategory,Long> {
 
     Optional<MenuCategory> findByName(String name);
+
+    boolean existsByName(String name);
 }
