@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.restaurantpossystem.dao.MenuItemsDao;
 import org.example.restaurantpossystem.dto.CreateMenuItemRequest;
 import org.example.restaurantpossystem.dto.MenuItemResponse;
+import org.example.restaurantpossystem.dto.UpdateMenuItem;
 import org.example.restaurantpossystem.service.MenuItemsService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,9 +26,11 @@ public class MenuItemsController {
         return ResponseEntity.status(HttpStatus.CREATED).body(menuItemsService.createMenuItems(request,authentication));
     }
 
-    @GetMapping
-    public ResponseEntity<List<MenuItemResponse>> showAllMenuItems(){
-        return ResponseEntity.status(HttpStatus.OK).body(menuItemsService.findAll());
+    @PatchMapping("/{id}")
+    public ResponseEntity<MenuItemResponse> updateMenuItems(@PathVariable Long id, @RequestBody UpdateMenuItem request){
+        return ResponseEntity.status(HttpStatus.OK).body(menuItemsService.editMenuItem(id,request));
     }
+
+
 
 }

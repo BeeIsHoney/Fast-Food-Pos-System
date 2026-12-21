@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST,"/staff").hasAnyRole("OWNER","MANAGER")
                 .requestMatchers(HttpMethod.POST,"/menu-items").hasAnyRole("OWNER","MANAGER")
                 .requestMatchers(HttpMethod.POST,"/menu-category").hasAnyRole("OWNER","MANAGER")
-
+                .requestMatchers("/public/**").permitAll()
                 .anyRequest().authenticated()
         );
 

@@ -1,9 +1,11 @@
 package org.example.restaurantpossystem.service;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.example.restaurantpossystem.dao.MenuItemsDao;
 import org.example.restaurantpossystem.dto.CreateMenuItemRequest;
 import org.example.restaurantpossystem.dto.MenuItemResponse;
+import org.example.restaurantpossystem.dto.UpdateMenuItem;
 import org.example.restaurantpossystem.entity.MenuCategory;
 import org.example.restaurantpossystem.entity.MenuItems;
 import org.example.restaurantpossystem.entity.Role;
@@ -72,6 +74,37 @@ public class MenuItemsService {
         }
 
         return menuItemResponses;
+    }
+
+    @Transactional
+    public MenuItemResponse editMenuItem(Long id, UpdateMenuItem request){
+
+        MenuItems menuItems = findById(id);
+
+        if(request.name() != null){
+            menuItems.setName(request.name());
+        }
+        if(request.price() != null){
+            menuItems.setPrice(request.price());
+        }
+        if(request.isAvailable() != null){
+            menuItems.setIsAvailable(request.isAvailable());
+        }
+        if(request.menuCategory() != null){
+            MenuCategory category = menuCategoryService.findByName(request.menuCategory());
+            menuItems.setCategory(category);
+        }
+          return  new MenuItemResponse(
+                  menuItems.getId(),
+                  menuItems.getName(),
+                  menuItems.getPrice(),
+                  menuItems.getIsAvailable(),
+                  menuItems.getCategory().getName()
+          );
+    }
+
+    public MenuItems findById(Long id){
+        return menuItemsDao.findById(id).orElseThrow(() -> new MenuItemsNotFoundException("MenuItem Not found"));
     }
 
     public MenuItems findByName(String name){
